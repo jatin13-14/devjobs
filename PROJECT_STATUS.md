@@ -1,5 +1,24 @@
 # Project status
 
+## Free demo deployment preparation — 2026-12-17
+
+Added a Render free web-service Blueprint and documented a Cloudflare Pages,
+Neon PostgreSQL, and Upstash Redis demo setup. The demo database is expected to
+be new and empty; migrations run before Gunicorn starts. Resume files use
+ephemeral Render storage and must be synthetic only. No provider accounts,
+Render services, deployment, or public URL have been created. The repository is
+linked to the owner's existing Neon project; local `.env` has its PostgreSQL
+URLs and remains ignored. No schema migrations or data changes were run there.
+Neon's generated `neon.ts` and helper package manifest/lockfile are tracked;
+`.neon` stays ignored. Root `npm audit` reports zero findings.
+Free-tier plans/quotas can change and are not a production durability or uptime promise.
+Frontend lockfile security fixes applied; `npm audit` reports zero findings,
+frontend lint, 387 tests and build pass, Django system check passes, and the
+Render Blueprint parses as YAML. The build retains its existing large-chunk
+advisory. The setup is pushed on `feat/free-demo-deployment`; no hosting
+services are connected, so deployment and a public URL remain pending. See
+`docs/FREE_DEMO_DEPLOYMENT.md`.
+
 ## Issue 11 integrated journeys — 2026-11-18
 
 Working-tree focused workflow PASS, development Chromium 85/85 PASS, and

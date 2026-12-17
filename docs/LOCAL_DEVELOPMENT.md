@@ -70,7 +70,7 @@ Automated backend tests use `config.settings.test` rather than the local develop
 
 JWT token issuance is throttled per client IP using Django REST Framework's anonymous cache throttle. Development and tests use Django's local-memory cache. Production requires `DJANGO_CACHE_URL` to point to a reachable shared Redis service (`redis://` or `rediss://`); production settings validate the URL at startup; readiness checks service availability. Use the same Redis service and database across all workers and instances. Supply credentials through the deployment secret manager as part of this URL; never put real Redis credentials in tracked example files. The preserved default anonymous JWT issuance rate is `5/minute`, configurable with `JWT_TOKEN_RATE`.
 
-The frontend uses `VITE_API_BASE_URL` from `frontend/.env` (default: `http://localhost:8000/api/v1`). Vite exposes variables prefixed with `VITE_` to browser code; do not put secrets there.
+The frontend uses `VITE_API_BASE_URL` from `frontend/.env` when configured. Without it, API requests use `/api/v1` and Vite proxies them to `http://127.0.0.1:8000` during development. The example frontend environment points directly to `http://localhost:8000/api/v1`; Django allows the matching `http://localhost:5173` browser origin by default. Vite exposes variables prefixed with `VITE_` to browser code; do not put secrets there.
 
 ## Production HTTPS and reverse proxy
 
