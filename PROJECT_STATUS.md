@@ -11,7 +11,9 @@ plans/quotas can change and are not a production durability or uptime promise.
 Frontend lockfile security fixes applied; `npm audit` reports zero findings,
 frontend lint, 387 tests and build pass, Django system check passes, and the
 Render Blueprint parses as YAML. The build retains its existing large-chunk
-advisory. See `docs/FREE_DEMO_DEPLOYMENT.md`.
+advisory. The setup is pushed on `feat/free-demo-deployment`; no hosting
+accounts/services are connected, so deployment and a public URL remain pending.
+See `docs/FREE_DEMO_DEPLOYMENT.md`.
 
 ## Issue 11 integrated journeys — 2026-11-18
 
