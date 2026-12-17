@@ -9,7 +9,9 @@ will remain free forever. Do not store real applicant data or resumes here.
 - Cloudflare Pages serves the React/Vite app from `frontend/`.
 - Render runs Django from `backend/` using the free web-service plan and the
   repository's `render.yaml` Blueprint.
-- Neon supplies PostgreSQL; use a new, empty database and the free plan.
+- Neon supplies PostgreSQL. The repository is linked to the owner's existing
+  Neon project and currently selects its `production` branch, which is expected
+  to be empty for this demo.
 - Upstash supplies Redis for Django's production login throttling.
 - Resume files use `/tmp/devjobs-private-resumes` on the Render instance. This
   path is private to Django but ephemeral: files can disappear when Render
@@ -25,8 +27,9 @@ process.
 
 1. Push the reviewed repository branch to GitHub. Do not push local environment
    files or secrets.
-2. Create a free Neon project and database. Copy its TLS-enabled PostgreSQL
-   connection string into Render as `DATABASE_URL`.
+2. In Neon, copy the TLS-enabled pooled PostgreSQL URL for the linked project's
+   `production` branch. Add it to Render as the secret `DATABASE_URL`. The local
+   CLI wrote URLs to the ignored root `.env`; never commit or paste those values.
 3. Create a free Upstash Redis database. Add its `rediss://` connection URL to
    Render as `DJANGO_CACHE_URL`.
 4. In Render, create a Blueprint from this repository and apply `render.yaml`.
