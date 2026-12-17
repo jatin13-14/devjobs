@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: devjobs-api-demo
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --require-hashes -r requirements/base.txt
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DJANGO_CACHE_URL
+        sync: false
+      - key: DJANGO_SECURE_SSL_REDIRECT
+        value: "false"
+      - key: DJANGO_HTTPS_ENFORCED_AT_EDGE
+        value: "true"
+      - key: DJANGO_SECURE_PROXY_SSL_HEADER
+        value: "true"
+      - key: PRIVATE_RESUME_ROOT
+        value: /tmp/devjobs-private-resumes

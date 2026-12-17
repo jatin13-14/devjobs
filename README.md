@@ -33,6 +33,8 @@ See [local development setup](docs/LOCAL_DEVELOPMENT.md) for prerequisites, Post
 ## Foundation verification
 PR #1 is open and unmerged. Its latest verified head is `d048b1720602bcbe19c78d3725a9c07c900e4ce4`; [backend verification #9](https://github.com/jatin13-14/devjobs/actions/runs/42076673522) and [frontend verification #6](https://github.com/jatin13-14/devjobs/actions/runs/42076673521) both passed on that head. See [project status](PROJECT_STATUS.md) and [local development](docs/LOCAL_DEVELOPMENT.md) for local checks and results.
 
+For a free-tier, low-traffic client demo, see the [free demo deployment guide](docs/FREE_DEMO_DEPLOYMENT.md). Free tiers have quotas and ephemeral storage; this is not a production deployment.
+
 ## Project principles
 1. Ship a secure, coherent MVP before adding AI features.
 2. Prefer a modular monolith over premature microservices.
