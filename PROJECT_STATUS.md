@@ -4,12 +4,13 @@
 
 The first Render build reached Python dependency installation and failed because
 Gunicorn's transitive `packaging` dependency was not explicitly pinned in the
-hash-locked production requirements. Added a reviewed `packaging==26.4` wheel
+hash-locked production requirements. Added a reviewed `packaging==26.3` wheel
 hash to `backend/requirements/base.txt` so clean installs can satisfy pip's
-`--require-hashes` mode. A clean Python 3.14 install from `requirements/base.txt`
-and `pip check` both pass. The fix is on `fix/render-hashed-packaging`; merge is
-pending. Render account settings and deployment status are not accessible from
-this workspace.
+`--require-hashes` mode. The first PR check exposed a mismatch with the existing
+dev pin, so the production pin now matches `packaging==26.3` in both lock files.
+A clean Python 3.14 install from `requirements/base.txt` passes; CI for the
+corrected commit is pending. Render account settings and deployment status are
+not accessible from this workspace.
 
 ## Free demo deployment preparation — 2026-12-17
 
