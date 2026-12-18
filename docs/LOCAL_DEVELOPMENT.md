@@ -215,8 +215,10 @@ Use Python 3.12+ (execution verified on 3.14.4; 3.12/3.13 dependency resolution
 verified) and a patched installer (`python -m pip install pip==26.3` verified).
 Install with `python -m pip install --require-hashes -r requirements/dev.txt` from
 `backend/`; production installs `requirements/base.txt`. Both entry points pin
-complete dependency closures and PyPI artifact hashes. Do not strip hashes or
-upgrade transitive packages independently: refresh reviewed pins/hashes together,
-run pip check, pip-audit and regression gates. See STAGING_READINESS.md for exact
-versions and audit evidence. The installed audit tool is isolated from application
-dependencies. Python/OS/native libraries and database/cache servers need separate review.
+complete dependency closures and PyPI artifact hashes, including Gunicorn's
+`packaging` transitive dependency for clean Render installs. Do not strip hashes
+or upgrade transitive packages independently: refresh reviewed pins/hashes
+together, run pip check, pip-audit and regression gates. See STAGING_READINESS.md
+for exact versions and audit evidence. The installed audit tool is isolated from
+application dependencies. Python/OS/native libraries and database/cache servers
+need separate review.

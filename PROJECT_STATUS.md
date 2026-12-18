@@ -1,5 +1,16 @@
 # Project status
 
+## Render build follow-up — 2026-12-19
+
+The first Render build reached Python dependency installation and failed because
+Gunicorn's transitive `packaging` dependency was not explicitly pinned in the
+hash-locked production requirements. Added a reviewed `packaging==26.4` wheel
+hash to `backend/requirements/base.txt` so clean installs can satisfy pip's
+`--require-hashes` mode. A clean Python 3.14 install from `requirements/base.txt`
+and `pip check` both pass. The fix is on `fix/render-hashed-packaging`; merge is
+pending. Render account settings and deployment status are not accessible from
+this workspace.
+
 ## Free demo deployment preparation — 2026-12-17
 
 Added a Render free web-service Blueprint and documented a Cloudflare Pages,

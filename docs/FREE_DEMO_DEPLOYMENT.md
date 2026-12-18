@@ -23,6 +23,10 @@ This is intended for the single-instance demo service and its initially empty
 database. Do not reuse this deployment shortcut as a production migration
 process.
 
+The hash-locked production requirements explicitly pin Gunicorn's `packaging`
+dependency so Render can install the complete dependency closure with
+`--require-hashes` in a clean build environment.
+
 ## Deploy
 
 1. Push the reviewed repository branch to GitHub. Do not push local environment
